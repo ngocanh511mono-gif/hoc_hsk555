@@ -40,7 +40,7 @@ h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
 .nav a svg{width:19px;height:19px}
 .nav a.on{background:var(--lav);color:var(--pr2)}
 @media(max-width:820px){.top{backdrop-filter:none;background:var(--bg)}.nav{position:fixed;bottom:0;left:0;right:0;margin:0;justify-content:space-around;background:var(--sf);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.nav a{flex-direction:column;gap:2px;padding:6px 4px;font-size:11.5px;border-radius:12px;flex:1;min-height:52px;justify-content:center}
+.nav a{flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;border-radius:12px;flex:1;min-height:52px;justify-content:center}
 body{padding-bottom:78px}}
 </style>
 <header class="top"><div class="wrap">
@@ -49,6 +49,7 @@ body{padding-bottom:78px}}
 <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Hôm nay</a>
 <a href="#vocab" data-v="vocab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg>Từ vựng</a>
 <a href="#grammar" data-v="grammar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></svg>Ngữ pháp</a>
+<a href="#reading" data-v="reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>Bài đọc</a>
 <a href="#practice" data-v="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>Luyện tập</a>
 <a href="#exam" data-v="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Thi thử</a>
 <a href="#notebook" data-v="notebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Sổ tay</a>
@@ -148,6 +149,12 @@ main.wrap{padding-top:24px;padding-bottom:50px}
 .toast .tw2 div{display:flex;align-items:center;gap:10px;background:var(--lav);border-radius:14px;padding:6px 10px}
 .toast .tw2 .zh{font-size:24px}
 .toast .tw2 .ico{width:34px;height:34px;margin-left:auto}
+#fab{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:999px;border:3px solid var(--lav2);background:var(--sf);box-shadow:0 5px 0 var(--sh),0 10px 24px rgba(60,30,120,.18);text-align:left;transition:transform .15s}
+#fab:hover{transform:translateY(-3px) scale(1.03)}
+#fab .fm{width:52px;height:52px;border-radius:50%;background:var(--lav);display:grid;place-items:center;animation:bob 2.6s ease-in-out infinite}#fab .fm svg{width:44px}
+#fab b{display:block;font-family:Nunito,sans-serif;font-size:16px;color:var(--pr2);line-height:1.1}#fab small{font-size:12px;color:var(--mu);white-space:nowrap}
+@media(max-width:820px){#fab{bottom:88px;right:12px;padding:4px}#fab .ft{display:none}#fab .fm{width:50px;height:50px}}
+#toastBox{bottom:96px!important}@media(max-width:820px){#toastBox{bottom:150px!important}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 #fx i{position:absolute;width:10px;height:14px;border-radius:3px}
 .petals{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
@@ -333,6 +340,49 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:10px}
 .chk{display:grid;gap:6px;margin:12px 0;padding:0;list-style:none}
 .chk li::before{content:"○ ";color:var(--pr)}
 </style>
+<style>
+.rhead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.rtools{display:flex;gap:8px;flex-wrap:wrap}
+.tg{min-height:44px;padding:8px 14px;border-radius:14px;border:2px solid var(--ln);background:var(--sf);font-weight:700;color:var(--mu)}
+.tg.on{background:var(--lav);border-color:var(--pr);color:var(--pr2)}
+.paper{background:var(--sf);border-radius:26px;padding:26px clamp(18px,4vw,40px) 30px;position:relative}
+.paper::before{content:"";position:absolute;left:clamp(10px,2vw,22px);top:0;bottom:0;border-left:2px solid light-dark(#f6c1d8,#5a3550)}
+.paper h3{font-size:clamp(24px,3.4vw,32px);margin:0 0 6px;padding-left:10px}
+.paper .src{font-size:13px;color:var(--mu);padding-left:10px;margin-bottom:12px}
+.rp{font-size:clamp(19px,2.3vw,22px);line-height:2.15;margin:0 0 10px;padding-left:10px;text-indent:2em}
+.rp.py{line-height:2.9}
+.rp rt{font-size:.5em;color:var(--pr);font-family:"Be Vietnam Pro",sans-serif;font-weight:600}
+.sn{cursor:pointer;border-radius:6px;transition:background .2s}
+.sn:hover{background:var(--lav)}
+.sn.sv{text-decoration:underline dotted var(--pr);text-decoration-thickness:2px;text-underline-offset:7px}
+.sn.sg{background:linear-gradient(transparent 58%,light-dark(#ffd6e7,#5a3550) 58%);text-decoration:underline wavy var(--pkd);text-decoration-thickness:1.5px;text-underline-offset:8px}
+.sn.cur{background:light-dark(#fff1b8,#4d4420)!important}
+.sn.flash{animation:fl 1.6s}
+@keyframes fl{0%,60%{background:light-dark(#fff1b8,#4d4420)}100%{background:transparent}}
+.kv{color:var(--pr2);font-weight:700;cursor:pointer}
+.kg{color:var(--mintd);background:var(--mint);border-radius:7px;padding:0 3px;font-weight:700;cursor:pointer}
+.tr{display:block;text-indent:0;font-size:15.5px;line-height:1.5;color:var(--mu);background:var(--bg);border-left:3px solid var(--pr);border-radius:8px;padding:6px 10px;margin:2px 0 8px;font-family:"Be Vietnam Pro",sans-serif;cursor:default}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--mu);margin:12px 0 0;padding-left:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:28px;height:14px;border-radius:4px}
+#pop{position:absolute;z-index:58;background:var(--sf);border:3px solid var(--lav2);border-radius:18px;padding:12px 14px;box-shadow:0 6px 0 var(--sh),0 14px 30px rgba(60,30,120,.18);width:min(300px,86vw);display:none}
+#pop.on{display:block;animation:pop .3s cubic-bezier(.2,1.6,.4,1)}
+.rvoc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.rvoc button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;background:var(--sf);border:2px solid var(--ln);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--sh)}
+.rvoc .zh{font-size:24px;grid-row:span 2}
+.rvoc .p{color:var(--pr);font-weight:700;font-size:14px}.rvoc .m{font-size:14px;line-height:1.35}
+.rgram{display:grid;gap:14px}
+.rgram .card h4{margin:0;font-size:26px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.inb{background:var(--pk);border-radius:14px;padding:10px 14px;margin:10px 0}
+.inb .zh{font-size:19px}.inb .t{font-size:14.5px;color:var(--mu)}
+</style>
+<section class="view" id="v-reading">
+<h2 class="ttl">Bài đọc</h2><p class="sub">Mỗi bài có một bài đọc theo chủ đề, dùng đủ từ mới và ngữ pháp của bài. Bấm vào câu để nghe và xem nghĩa, bấm vào chữ tô màu để xem giải thích.</p>
+<div class="chips" id="rChips"></div>
+<div id="rBody"></div>
+</section>
+<div id="pop" role="dialog"></div>
+
 <section class="view" id="v-practice">
 <h2 class="ttl">Luyện tập</h2><p class="sub">Câu hỏi bám theo dạng đề HSK 5: điền từ (阅读 phần 1), sắp xếp câu (书写 phần 1), viết đoạn 80 chữ (书写 phần 2), nghe chọn từ.</p>
 <div id="pBody"></div>
@@ -879,6 +929,7 @@ v:`用户|yònghù|dt|người dùng
 针对|zhēnduì|đgt|nhằm vào
 当地|dāngdì|dt|địa phương
 代言|dàiyán|đgt|làm đại diện (thương hiệu)
+华裔|huáyì|dt|người gốc Hoa (sinh ở nước ngoài)
 移民|yímín|dt/đgt|di dân`,
 g:[{w:"以及",p:"liên từ",x:"Nối các danh từ/cụm từ đồng loại (văn viết), thường đứng trước thành phần cuối cùng; phần sau thường thứ yếu hơn.",s:"A、B 以及 C",e:[["会上讨论了价格、质量以及售后服务。","Cuộc họp bàn về giá, chất lượng và dịch vụ hậu mãi."],["他问了我工作、生活以及家里的情况。","Anh ấy hỏi về công việc, cuộc sống và gia đình tôi."]]},
 {w:"程度",p:"danh từ",x:"Mức độ, trình độ đạt tới ở một phương diện.",s:"在……程度上 ｜ 发展到……的程度",e:[["问题已经发展到了十分严重的程度。","Vấn đề đã đến mức rất nghiêm trọng."],["在很大程度上，成功取决于努力。","Ở mức độ lớn, thành công phụ thuộc vào nỗ lực."]]},
@@ -1202,6 +1253,81 @@ const TOPICS=[
 ["文艺娱乐","Văn nghệ, giải trí","导演|dǎoyǎn|đạo diễn;角色|juésè|vai diễn;明星|míngxīng|ngôi sao;动画片|dònghuàpiàn|phim hoạt hình;娱乐|yúlè|giải trí;录音|lùyīn|ghi âm;麦克风|màikèfēng|micro;频道|píndào|kênh;字幕|zìmù|phụ đề;乐器|yuèqì|nhạc cụ"]
 ];
 
+// Bài đọc (biên soạn lại theo chủ đề từng bài, dùng từ mới & ngữ pháp của bài).
+// [từ] = từ mới · {cấu trúc#i} = điểm ngữ pháp thứ i của bài (LESSONS[n].g[i])
+const READ=[
+[[["有一家[电台]举办了一次“最[恩爱]夫妻”比赛，很多人都报了名。","Một đài phát thanh tổ chức cuộc thi “Cặp vợ chồng đằm thắm nhất”, rất nhiều người đăng ký."],["经过[对比]，有三对夫妻[入围]了决赛。","Qua so sánh, có ba cặp vợ chồng lọt vào chung kết."],["[评委]问他们：“你们是{如何#0}让[婚姻]一直这么幸福的？”","Ban giám khảo hỏi họ: “Các bạn làm thế nào mà hôn nhân luôn hạnh phúc như vậy?”"]],
+[["第一对夫妻说，他们结婚三十年，从来没[吵架]过，一直[相敬如宾]。","Cặp thứ nhất nói, họ cưới nhau ba mươi năm, chưa từng cãi nhau, luôn tương kính như tân."],["第二对夫妻说，丈夫[瘫痪]以后，妻子照顾了他十年，从没[抱怨]过一句。","Cặp thứ hai nói, sau khi chồng bị liệt, vợ chăm sóc ông mười năm, chưa từng than phiền câu nào."],["第三对夫妻却只讲了一个很小的[细节]。","Cặp thứ ba lại chỉ kể một chi tiết rất nhỏ."]],
+[["每天晚上，老太太都{靠#1}在丈夫的[肩膀]上看电视。","Tối nào bà cụ cũng tựa vào vai chồng xem tivi."],["夏天[半夜]有[蚊子]，老先生就一直醒着，不让蚊子[叮]她。","Mùa hè nửa đêm có muỗi, ông cụ cứ thức canh, không để muỗi đốt bà."],["大家都觉得这个故事太普通了，没想到评委{居然#2}选了他们。","Mọi người đều thấy câu chuyện này quá bình thường, không ngờ giám khảo lại chọn họ."],["评委说：“真正的爱，往往就藏在这些小细节里。”","Giám khảo nói: “Tình yêu thật sự thường ẩn trong những chi tiết nhỏ này.”"]]],
+
+[[["小林大学毕业以后，留在城市[打工]，[挣]的钱不多。","Tiểu Lâm tốt nghiệp đại học xong ở lại thành phố đi làm, kiếm không được nhiều tiền."],["工作五年以后，他终于买了一[套]小房子，还好好[装修]了一下。","Đi làm năm năm, cuối cùng anh mua được một căn nhà nhỏ và sửa sang lại tử tế."],["他[强烈]要求住在[农村]的父母搬来一起住，可是父母[坚决]不同意。","Anh tha thiết muốn bố mẹ ở nông thôn chuyển lên ở cùng, nhưng bố mẹ kiên quyết không đồng ý."]],
+[["父亲说：“我们在农村生活了[一辈子]，住不惯城里的楼房。”","Bố nói: “Bố mẹ sống ở quê cả đời rồi, không quen ở nhà tầng thành phố.”"],["小林想了想，给父母寄去了一[串]新家的[钥匙]。","Tiểu Lâm nghĩ một lúc rồi gửi cho bố mẹ một chùm chìa khóa nhà mới."],["{临#0}走前，他对父母说：“想来的时候，就自己开门进来。”","Trước lúc đi, anh nói với bố mẹ: “Lúc nào muốn đến thì cứ tự mở cửa vào.”"]],
+[["一个冬天的晚上，小林下班回家，一打开门，就{立刻#1}闻到一[阵]饭菜的香味。","Một tối mùa đông, Tiểu Lâm tan làm về, vừa mở cửa đã ngửi ngay thấy một làn hương thơm cơm canh."],["原来父母[悄悄]来了，还把他的[被子]拿出去[晒]了。","Hóa ra bố mẹ đã lặng lẽ đến, còn mang chăn của anh ra phơi."],["那一刻，他[感受]到了家的[温暖]，高兴得{不得了#2}。","Khoảnh khắc ấy, anh cảm nhận được hơi ấm gia đình, vui vô cùng."]]],
+
+[[["王先生原来是一家工厂的[工人]，[待遇]不错，生活也很[平静]。","Ông Vương vốn là công nhân một nhà máy, đãi ngộ khá, cuộc sống cũng bình lặng."],["可是他一直有一个梦想：[驾驶][帆船]在海上[航行]。","Nhưng ông luôn có một ước mơ: lái thuyền buồm đi trên biển."],["四十岁那年，他[辞职]了，用全部存款买了一条[二手]帆船。","Năm bốn mươi tuổi, ông nghỉ việc, dùng toàn bộ tiền tiết kiệm mua một chiếc thuyền buồm cũ."],["朋友们都说他[疯]了，可是他的[太太]却很支持他。","Bạn bè đều nói ông điên rồi, nhưng vợ ông lại rất ủng hộ."]],
+[["在船上，夫妻俩{各自#0}有自己的工作，还[轮流]开船。","Trên thuyền, hai vợ chồng mỗi người có việc riêng, còn thay phiên lái thuyền."],["[傍晚]，他们常常[钓]几条鱼，吃一[顿]新鲜的[海鲜]，看天边的[彩虹]。","Chiều tối, họ thường câu vài con cá, ăn một bữa hải sản tươi, ngắm cầu vồng phía chân trời."],["当然，海上也有危险，{包括#2}风暴、[闪电]和船[漏]水。","Tất nhiên trên biển cũng có nguy hiểm, bao gồm bão, sét và thuyền bị rò nước."],["所以他们必须{时刻#3}注意天气的变化。","Vì vậy họ phải luôn chú ý sự thay đổi của thời tiết."]],
+[["船上贴着一张小纸条：“遇到风暴，请{勿#1}慌张。”","Trên thuyền dán một mẩu giấy: “Gặp bão, xin đừng hoảng hốt.”"],["王先生说：“人生有选择，一切都可以改变，关键是你敢不敢迈出第一步。”","Ông Vương nói: “Đời người có lựa chọn, mọi thứ đều có thể thay đổi, quan trọng là bạn có dám bước bước đầu tiên không.”"]]],
+
+[[["[从前]，孔子有一个学生叫子路。","Ngày xưa, Khổng Tử có một học trò tên Tử Lộ."],["子路家里很穷，小时候常常吃不饱，只能吃野菜。","Nhà Tử Lộ rất nghèo, hồi nhỏ thường ăn không no, chỉ có rau dại."],["为了让父母吃上米饭，他常常走一百多里路，到远处的[镇]上买米，再[背]回家。","Để bố mẹ có cơm ăn, ông thường đi hơn trăm dặm đến thị trấn xa mua gạo rồi cõng về nhà."],["不管天气多冷，他都{顶#1}着风雪赶路，从不觉得[委屈]。","Trời lạnh đến đâu ông cũng đội gió tuyết lên đường, chưa bao giờ thấy tủi thân."]],
+[["后来，子路成了有[本领]的[人才]，在楚国做了官，[待遇]非常[优厚]。","Về sau Tử Lộ thành nhân tài có bản lĩnh, làm quan ở nước Sở, đãi ngộ rất hậu hĩnh."],["可是这时候，他的父母已经[去世]了。","Nhưng lúc này bố mẹ ông đã qua đời."],["吃着丰盛的[食物]，他不但没有感到快乐，{反而#2}常常流下眼泪。","Ăn những món ngon thịnh soạn, ông chẳng những không thấy vui mà trái lại thường rơi nước mắt."],["他说：“我宁愿还吃野菜、背米，只希望能和父母[团圆]。”","Ông nói: “Tôi thà vẫn ăn rau dại, cõng gạo, chỉ mong được đoàn tụ với bố mẹ.”"]],
+[["这个故事{至今#0}还在流传，它告诉人们：[孝敬]父母是中国[古代]重要的[美德]。","Câu chuyện này đến nay vẫn được lưu truyền, nó cho mọi người biết: hiếu kính cha mẹ là đức tính quan trọng của Trung Quốc xưa."],["[物质]条件再好，也比不上陪在父母身边。","Điều kiện vật chất có tốt đến mấy cũng không bằng ở bên cha mẹ."]]],
+
+[[["济南在山东，被人们称{为#1}“泉城”。","Tế Nam ở Sơn Đông, được mọi người gọi là “thành phố suối”."],["济南的泉水很多，[分布]在城市的各个[地区]。","Suối ở Tế Nam rất nhiều, phân bố khắp các khu vực trong thành phố."],["古代很多人写过[诗]来[描写]和[赞美]这里的泉水。","Thời xưa nhiều người đã làm thơ miêu tả và ca ngợi suối nơi đây."]],
+[["关于泉水的来历，民间有一个美丽的[传说]。","Về nguồn gốc của suối, dân gian có một truyền thuyết đẹp."],["很久以前，一条[善良]的[龙]为了[救]生病的[老百姓]，送给他们像[玉]一样清的泉水。","Rất lâu trước kia, một con rồng hiền lành, để cứu dân chúng bị bệnh, đã tặng họ dòng suối trong như ngọc."],["喝了泉水，人们的病都好了，大家都非常[感激]这条龙。","Uống nước suối, bệnh của mọi người đều khỏi, ai cũng rất biết ơn con rồng."]],
+[["其实，泉水的[形成]有[天然]的原因。","Thật ra, suối hình thành có nguyên nhân tự nhiên."],["济南南边是[石灰岩]山区，雨水流入地下，[碰]到北边坚硬的岩石，被[挡]住了。","Phía nam Tế Nam là vùng núi đá vôi, nước mưa chảy xuống lòng đất, gặp đá cứng phía bắc thì bị chặn lại."],["地下水只好向上[冲]出地面，{从而#0}形成了一个个泉。","Nước ngầm đành phun lên mặt đất, từ đó hình thành từng con suối."],["{如今#2}，泉水边[充满]了游客的笑声，泉水也成了济南最[独特]的风景。","Ngày nay, bên suối tràn ngập tiếng cười của du khách, suối cũng thành cảnh đẹp độc đáo nhất Tế Nam."]]],
+
+[[["每年[农历]十二月的最后一天叫“[除夕]”。","Ngày cuối cùng tháng Chạp âm lịch hằng năm gọi là “trừ tịch” (giao thừa)."],["关于它的[由来]，有一个古老的传说。","Về nguồn gốc của nó có một truyền thuyết cổ."],["很久以前，有一个叫“夕”的[怪物]，每到年底就出来[伤害]人和动物，人们都非常[恨]它。","Rất lâu trước, có con quái vật tên “Tịch”, cứ cuối năm lại ra làm hại người và gia súc, ai cũng căm ghét nó."]],
+[["有一年，一个[英俊]的年轻人决定{替#0}大家除掉这个怪物。","Có một năm, một chàng trai tuấn tú quyết định thay mọi người diệt con quái vật."],["他发现夕怕红色和响声，就让大家在门上贴红纸，晚上放[鞭炮]。","Chàng phát hiện Tịch sợ màu đỏ và tiếng động, bèn bảo mọi người dán giấy đỏ lên cửa, tối đốt pháo."],["那天晚上，夕一来，就被吓得像丢了魂{似的#2}，[赶紧][逃]走了。","Tối hôm đó, Tịch vừa đến đã sợ như mất hồn, vội vàng bỏ chạy."],["年轻人[追]上去，用箭[射]死了它。","Chàng trai đuổi theo, dùng tên bắn chết nó."]],
+[["第二天早上，人们{纷纷#3}走出家门，互相祝贺。","Sáng hôm sau, mọi người lần lượt ra khỏi nhà, chúc mừng nhau."],["从此，[守岁]、放鞭炮就成了过年的[风俗]。","Từ đó, thức đón giao thừa, đốt pháo trở thành phong tục ngày Tết."],["现在很多年轻人除夕也会[熬夜]，{说不定#1}就是古代守岁的习惯留下来的。","Bây giờ nhiều người trẻ đêm giao thừa cũng thức khuya, biết đâu chính là thói quen đón giao thừa thời xưa để lại."],["这些风俗都[表达]了人们对新一年的美好愿望。","Những phong tục này đều thể hiện mong ước tốt đẹp của mọi người cho năm mới."]]],
+
+[[["从前，有四个[盲人]想知道[大象]是什么样子，就去[摸]大象。","Ngày xưa có bốn người mù muốn biết con voi trông thế nào, bèn đi sờ voi."],["他们{分别#1}摸到了大象身上不同的地方。","Họ lần lượt sờ được những chỗ khác nhau trên mình voi."],["摸到[牙齿]的人说：“大象像一根大萝卜。”","Người sờ ngà voi nói: “Con voi giống củ cải to.”"],["摸到[尾巴]的人说：“[胡说]，大象像一根[绳子]！”","Người sờ đuôi nói: “Nói bậy, con voi giống sợi dây thừng!”"],["摸到身体的人却说，大象像一堵[墙]。","Người sờ thân lại nói con voi giống bức tường."],["只摸了一部分就{瞎#0}下[结论]，看问题实在太[片面]了。","Mới sờ một phần đã kết luận bừa, nhìn vấn đề thật quá phiến diện."]],
+[["汉代有一位[将军]叫李广，他[善于]射箭，被人们[称]为“飞将军”。","Thời Hán có một vị tướng tên Lý Quảng, giỏi bắn cung, được gọi là “Phi tướng quân”."],["一天晚上他去[打猎]，[忽然]看见草里好像有一只老虎。","Một tối ông đi săn, bỗng thấy trong bụi cỏ hình như có con hổ."],["他立刻[摆]好[姿势]，[全神贯注]地射出一[支][箭]，{便#2}射中了“老虎”。","Ông lập tức vào tư thế, tập trung cao độ bắn ra một mũi tên, liền trúng “con hổ”."],["走近一看，原来是一块大[石头]，箭已经深深地插进了石头里。","Lại gần nhìn, hóa ra là một tảng đá lớn, mũi tên đã cắm sâu vào đá."],["后来他又[连续]射了好几次，箭都[碎]了，再也射不进去了。","Sau đó ông bắn liên tục mấy lần nữa, tên đều gãy vụn, không bắn vào được nữa."]]],
+
+[[["古代有个人很喜欢[猴子]，家里[喂养]了一大群。","Thời xưa có người rất thích khỉ, nhà nuôi cả một đàn."],["他和猴子[相处]得很好，[彼此]都能明白对方的意思。","Ông sống rất hòa hợp với lũ khỉ, hai bên đều hiểu ý nhau."],["后来家里的[粮食]不够了，他只好[限制]猴子的[食物]，每天给它们吃[橡子]。","Về sau lương thực trong nhà không đủ, ông đành hạn chế thức ăn của khỉ, mỗi ngày cho ăn hạt sồi."]],
+[["他对猴子说：“以后早上给你们三[颗]，晚上给四颗，好吗？”","Ông nói với lũ khỉ: “Từ nay sáng cho ba hạt, tối bốn hạt, được không?”"],["猴子们一听都跳了起来，{似乎#2}觉得自己[吃亏]了。","Lũ khỉ nghe xong đều nhảy dựng lên, dường như thấy mình bị thiệt."],["他赶紧[安慰]它们说：“{要不#1}，早上四颗，晚上三颗吧。”","Ông vội an ủi: “Hay là sáng bốn hạt, tối ba hạt nhé.”"],["猴子们听了，个个都[显得][格外]高兴。","Nghe vậy, con nào con nấy đều tỏ ra đặc biệt vui mừng."]],
+[["其实橡子的总数一点儿也没变，猴子们{倒#0}满意了。","Thật ra tổng số hạt chẳng thay đổi chút nào, vậy mà lũ khỉ lại hài lòng."],["这就是成语“[朝三暮四]”的由来，原来是说用手段骗人。","Đó là nguồn gốc thành ngữ “sáng ba chiều bốn”, ban đầu chỉ việc dùng mánh khóe lừa người."],["今天，人们多用它来形容一个人主意不[固定]，常常改变。","Ngày nay người ta hay dùng nó để chỉ người không có chủ kiến cố định, hay thay đổi."]]],
+
+[[["鲁迅是中国[近代]最[突出]的[文学家]之一，很多人读过他的作品。","Lỗ Tấn là một trong những nhà văn nổi bật nhất thời cận đại Trung Quốc, nhiều người đã đọc tác phẩm của ông."],["但很少有人知道，在吃这件事上，他也{算#0}是个[行家]。","Nhưng ít ai biết, về chuyện ăn uống, ông cũng được xem là người sành."],["他{曾经#2}在北京住过很多年，常去各种饭馆吃饭。","Ông từng sống ở Bắc Kinh nhiều năm, thường đến đủ loại quán ăn."]],
+[["鲁迅为人[大方][好客]，常常[招待]朋友去[高档]饭店吃饭。","Lỗ Tấn hào phóng, hiếu khách, thường mời bạn bè đến nhà hàng cao cấp."],["他特别爱吃甜[点心]，[胃口]也很好。","Ông đặc biệt thích bánh ngọt, ăn uống cũng rất ngon miệng."],["可他的[胃]一直不太好，医生让他把烟[戒]了，他也没做到。","Nhưng dạ dày ông vốn không tốt, bác sĩ bảo cai thuốc ông cũng không làm được."]],
+[["据[保存]下来的[资料]，他有时还[亲自]下厨，做的菜很[地道]。","Theo tư liệu còn lưu lại, có lúc ông còn tự vào bếp, nấu món rất chuẩn vị."],["{作为#1}一位作家，他对饮食也有自己独特的[见解]。","Là một nhà văn, ông cũng có quan điểm riêng độc đáo về ăn uống."],["这些小故事让我们看到了一个更真实的鲁迅[形象]。","Những câu chuyện nhỏ này cho ta thấy một hình ảnh Lỗ Tấn chân thực hơn."]]],
+
+[[["1872年，美国有几个人[围绕]一个问题发生了[争论]：马在[奔跑]时，四个[蹄]会不会同时离开地面？","Năm 1872, ở Mỹ vài người tranh luận xoay quanh một câu hỏi: khi ngựa phi, bốn vó có cùng lúc rời mặt đất không?"],["他们[始终]没能[说服]对方。","Trước sau họ vẫn không thuyết phục được nhau."],["有人请来一位[摄影师]帮忙，{毕竟#0}照片最能说明问题。","Có người mời một nhiếp ảnh gia đến giúp, dù sao ảnh chụp là thứ chứng minh tốt nhất."]],
+[["摄影师在跑道边[插]了很多根木[棍]，每根上都[系]着一条线，连着一台相机。","Nhiếp ảnh gia cắm nhiều cọc gỗ bên đường chạy, mỗi cọc buộc một sợi dây nối với một máy ảnh."],["马跑过去时碰断了线，相机就[拍]下了一张张照片。","Ngựa chạy qua làm đứt dây, máy ảnh liền chụp lại từng tấm ảnh."],["照片[显示]，马奔跑时确实有四蹄同时离地的[瞬间]。","Ảnh cho thấy khi ngựa phi quả thật có khoảnh khắc bốn vó cùng rời đất."]],
+[["后来，人们把这些照片连起来快速[播放]，竟然看到了“动”起来的马。","Về sau người ta nối các ảnh này lại phát nhanh, bất ngờ thấy con ngựa “chuyển động”."],["经过多年[艰苦]的[试验]和[改进]，这种技术{逐渐#1}[成熟]了。","Trải qua nhiều năm thử nghiệm và cải tiến gian khổ, kỹ thuật này dần hoàn thiện."],["这场争论{或许#2}可以算是电影的起点。","Cuộc tranh luận này có lẽ có thể xem là khởi điểm của điện ảnh."],["谁也没想到，一次普通的争论会带来如此[重大]的[奇迹]。","Không ai ngờ một cuộc tranh luận bình thường lại đem đến kỳ tích to lớn như vậy."]]],
+
+[[["{相当#2}多的人每天早上靠[闹钟]起床，却不知道它对健康有一定的[危害]。","Khá nhiều người sáng nào cũng dậy nhờ đồng hồ báo thức, mà không biết nó có hại nhất định cho sức khỏe."],["[专家]说，睡眠有自己的[规律]，分为深睡和[浅]睡两种[状态]。","Chuyên gia nói giấc ngủ có quy luật riêng, chia làm hai trạng thái ngủ sâu và ngủ nông."],["如果在深睡时被[铃]声突然叫醒，身体还没有[过渡]好，人就会觉得很难受。","Nếu đang ngủ sâu bị chuông đánh thức đột ngột, cơ thể chưa kịp chuyển tiếp, người ta sẽ thấy rất khó chịu."]],
+[["[实验]发现，被闹钟叫醒的人，[心理]上容易[慌张]，[情绪]也比较[低落]。","Thí nghiệm phát hiện người bị báo thức đánh thức dễ hoảng hốt về tâm lý, tâm trạng cũng khá sa sút."],["他们的[记忆]力和[计算]能力也会下降，而且这种影响会[持续]一段时间。","Trí nhớ và khả năng tính toán của họ cũng giảm, và ảnh hưởng này kéo dài một thời gian."],["上班族本来就工作多得{忙不过来#0}，如果每天都这样醒来，就更容易累了。","Dân văn phòng vốn đã nhiều việc bận không xuể, nếu ngày nào cũng tỉnh dậy như vậy thì càng dễ mệt."]],
+[["那么，应该怎样[避免]这种危害呢？","Vậy làm sao tránh được tác hại này?"],["专家建议[采用]让[光线]慢慢变亮的方式起床，[柔和]的光能让人自然醒来。","Chuyên gia khuyên dùng cách để ánh sáng sáng dần lên mà thức dậy, ánh sáng dịu nhẹ giúp người ta tỉnh tự nhiên."],["这正是很多人{所#1}希望的：不靠铃声，也能精神地开始新的一天。","Đó chính là điều nhiều người mong muốn: không cần chuông vẫn tỉnh táo bắt đầu ngày mới."],["现在[市场]上已经有不少这样的[产品]，它们[模仿]日出，让卧室一点点亮起来。","Hiện trên thị trường đã có nhiều sản phẩm như vậy, chúng mô phỏng bình minh, làm phòng ngủ sáng dần."]]],
+
+[[["近几年，微信在海外的[用户]越来越多。","Mấy năm gần đây, người dùng WeChat ở nước ngoài ngày càng nhiều."],["为了[推广]微信，公司请了不少国家的[明星]来[代言]。","Để quảng bá WeChat, công ty mời ngôi sao của nhiều nước làm đại diện."],["在一些国家，[注册]人数增长的{程度#1}超出了很多人的想象。","Ở một số nước, mức độ tăng số người đăng ký vượt xa tưởng tượng của nhiều người."]],
+[["公司[总裁]说，他们的目标是[实现]全球[覆盖]。","Tổng giám đốc công ty nói mục tiêu của họ là phủ sóng toàn cầu."],["为此，公司多次[召开]会议，和各地的[合作][伙伴]一起讨论。","Vì vậy công ty nhiều lần tổ chức họp, cùng thảo luận với đối tác các nơi."],["他们{针对#2}[当地]用户的习惯，[开发]了不同的功能。","Họ nhắm vào thói quen của người dùng địa phương để phát triển các tính năng khác nhau."]],
+[["现在，海外用户可以用微信聊天、打电话、付款{以及#0}分享生活。","Giờ người dùng nước ngoài có thể dùng WeChat để chat, gọi điện, thanh toán và chia sẻ cuộc sống."],["很多[企业]也开始用微信做[销售]和[经营]。","Nhiều doanh nghiệp cũng bắt đầu dùng WeChat để bán hàng và kinh doanh."],["一位美国[华裔]用户说：“有了微信，我和国内家人的距离一下子近了。”","Một người dùng gốc Hoa ở Mỹ nói: “Có WeChat, khoảng cách giữa tôi và gia đình trong nước bỗng gần lại.”"],["可见，[移动][通信][应用]已经深深改变了人们的生活。","Có thể thấy, ứng dụng liên lạc di động đã thay đổi sâu sắc cuộc sống con người."]]],
+
+[[["篮球刚出现的时候，人们用一个装[桃]的[筐]当篮筐。","Khi bóng rổ mới ra đời, người ta dùng một cái sọt đựng đào làm rổ."],["每次[投篮]成功后，都要有人爬上去，把球从筐里拿出来。","Mỗi lần ném rổ thành công, lại phải có người trèo lên lấy bóng ra khỏi sọt."],["比赛因此[断断续续]的，[气氛]一点儿也不[激烈]。","Vì thế trận đấu cứ đứt quãng, bầu không khí chẳng sôi nổi chút nào."]],
+[["后来有人发明了一种[机器]把球弹出来，可是用起来也很麻烦。","Sau đó có người phát minh máy bật bóng ra, nhưng dùng cũng rất phiền."],["连[工程师]都没想到好办法，{何况#0}普通的[球迷]呢？","Đến kỹ sư còn không nghĩ ra cách hay, huống hồ người hâm mộ bình thường?"],["一天，一个孩子[好奇]地问：“为什么不把筐底[锯]掉呢？”","Một hôm, một đứa trẻ tò mò hỏi: “Sao không cưa bỏ đáy sọt đi?”"],["大人们一下子[呆]住了，{仿佛#3}突然明白了什么。","Người lớn sững người, như chợt hiểu ra điều gì."],["{多亏#2}了这个孩子的[启发]，比赛终于变得[顺畅]起来。","Nhờ gợi ý của đứa trẻ ấy, trận đấu cuối cùng trở nên trôi chảy."]],
+[["生活中，我们也常常被固定的[思维][困扰]，[造成]很多不必要的麻烦。","Trong cuộc sống, ta cũng hay bị lối tư duy cố định làm khó, gây ra nhiều phiền phức không cần thiết."],["遇到问题时，{何必#1}总是按老办法做呢？试着锯掉生活中的“筐底”吧。","Khi gặp vấn đề, cần gì cứ làm theo cách cũ? Hãy thử cưa bỏ “đáy giỏ” trong cuộc sống."]]],
+
+[[["{所谓#0}四合院，就是四面都有房子、中间是院子的[建筑][形式]。","Cái gọi là tứ hợp viện là kiểu kiến trúc bốn phía có nhà, ở giữa là sân."],["它是北京最有[代表]性的传统住宅[样式]。","Đó là kiểu nhà ở truyền thống tiêu biểu nhất Bắc Kinh."],["北房是正房，[通常]由家里的[长辈]住。","Nhà phía bắc là nhà chính, thường do các bậc bề trên ở."],["东西两边的[厢房]{则#1}由晚辈居住。","Còn nhà chái hai bên đông tây thì con cháu ở."]],
+[["院子里常[种]着花草和[竹子]，有的人家还养[金鱼]。","Trong sân thường trồng hoa cỏ và trúc, có nhà còn nuôi cá vàng."],["这些都为家人[创造]了一个安静又有[情趣]的生活[空间]。","Những thứ đó tạo cho gia đình một không gian sống yên tĩnh mà thú vị."],["四合院对外[封闭]，对内开放，[因而]家人之间的关系非常[亲切]。","Tứ hợp viện khép kín với bên ngoài, mở bên trong, vì vậy quan hệ người nhà rất thân thiết."]],
+[["住在四合院里的邻居每天[打交道]，[日子]过得热闹又温暖。","Hàng xóm trong tứ hợp viện ngày nào cũng qua lại, cuộc sống vui vẻ, ấm áp."],["如今，很多四合院已经变成了高楼，这{令#2}不少老北京人感到可惜。","Ngày nay nhiều tứ hợp viện đã thành nhà cao tầng, điều này khiến nhiều người Bắc Kinh cũ tiếc nuối."],["但是四合院里那种[浓]浓的人情味，至今还留在人们心中。","Nhưng tình người đậm đà trong tứ hợp viện đến nay vẫn còn trong lòng mọi người."]]],
+
+[[["战国时期，赵国有一位著名的[将军]，叫赵奢。","Thời Chiến Quốc, nước Triệu có một vị tướng nổi tiếng tên Triệu Xa."],["他的儿子赵括从小读了很多[军事]书，谈起打仗来，谁也{说不过#0}他。","Con ông là Triệu Quát từ nhỏ đọc nhiều sách quân sự, bàn chuyện đánh trận thì không ai cãi lại được."],["可是赵奢却说：“他只会[纸上谈兵]，{迟早#1}会让赵国吃大亏。”","Nhưng Triệu Xa lại nói: “Nó chỉ biết bàn binh trên giấy, sớm muộn sẽ khiến nước Triệu chịu thiệt lớn.”"]],
+[["后来，秦国的[军队]来[进攻]赵国。","Về sau quân Tần đến tấn công nước Triệu."],["秦国人[散布][谣言]，说他们最怕的就是赵括。","Người Tần tung tin đồn rằng họ sợ nhất là Triệu Quát."],["赵王[上当]了，[任命]赵括当大将，大臣们{再三#2}[阻止]，他也不听。","Vua Triệu mắc lừa, bổ nhiệm Triệu Quát làm đại tướng, các quan nhiều lần can ngăn ông cũng không nghe."],["赵括到了[阵地]，[盲目]改变原来的[方案]，又[轻视][敌人]，[主动]出去[挑战]。","Triệu Quát đến trận địa, mù quáng thay đổi phương án cũ, lại coi thường địch, chủ động ra khiêu chiến."]],
+[["结果赵国大败，赵括自己也死在了战场上。","Kết quả nước Triệu đại bại, Triệu Quát cũng tử trận."],["后来人们用“纸上谈兵”[讽刺]那些只会说、不会做的人。","Về sau người ta dùng “bàn binh trên giấy” để châm biếm những người chỉ biết nói mà không biết làm."],["这个故事告诉我们：知识很[宝贵]，但更重要的是[灵活]运用。","Câu chuyện cho ta biết: kiến thức rất quý, nhưng quan trọng hơn là vận dụng linh hoạt."]]],
+
+[[["最近，一则[报道]引起了很多人的注意。","Gần đây, một bản tin thu hút sự chú ý của nhiều người."],["研究人员对一千多名[志愿者]进行了长期[跟踪]，研究持续了两年，{即#0}七百多天。","Các nhà nghiên cứu theo dõi lâu dài hơn một nghìn tình nguyện viên, nghiên cứu kéo dài hai năm, tức hơn bảy trăm ngày."],["他们每天早上[称]一次体重，研究人员把结果都[纳入][分析]。","Mỗi sáng họ cân một lần, các nhà nghiên cứu đưa toàn bộ kết quả vào phân tích."]],
+[["[成果]显示，人的体重不是固定的，而是一直在[波动]。","Kết quả cho thấy cân nặng không cố định mà luôn dao động."],["一周中周一最重，周五最轻，这种[趋势]非常[清晰]。","Trong tuần, thứ Hai nặng nhất, thứ Sáu nhẹ nhất, xu thế này rất rõ."],["研究[表明]，周末多吃只是[临时]的[现象]，人们会在工作日自然[补偿]回来。","Nghiên cứu cho thấy ăn nhiều cuối tuần chỉ là hiện tượng tạm thời, người ta sẽ tự bù lại trong ngày làm việc."],["虽然人与人之间[存在][差异]，但只有{个别#1}人没有这个规律。","Tuy giữa người với người có khác biệt, nhưng chỉ cá biệt vài người không theo quy luật này."]],
+[["所以，周末[放纵]一下{并非#2}大问题，不必太担心。","Vì vậy cuối tuần buông thả một chút không phải vấn đề lớn, không cần quá lo."],["想保持[苗条]，[节食]不是好办法，[营养]均衡更重要。","Muốn giữ dáng thon, ăn kiêng không phải cách hay, dinh dưỡng cân bằng quan trọng hơn."],["不过，也别把周末当作多吃的[借口]，还是要[采取]健康的生活方式。","Tuy vậy, cũng đừng lấy cuối tuần làm cớ ăn nhiều, vẫn nên áp dụng lối sống lành mạnh."]]],
+
+[[["一位有名的[戏剧]导演说过：“任何[事物]都有它的[高峰]和[终点]。”","Một đạo diễn kịch nổi tiếng từng nói: “Sự vật nào cũng có đỉnh cao và điểm kết thúc.”"],["他的每一部戏都[投入]了很多心血，从[服装]、[化妆]到[道具]、[美术]，要求都很高。","Vở nào của ông cũng dồn nhiều tâm huyết, từ trang phục, hóa trang đến đạo cụ, mỹ thuật đều đòi hỏi rất cao."],["因此，他的戏总是{以#0}[良好]的口碑吸引观众。","Vì thế các vở của ông luôn thu hút khán giả bằng tiếng tốt."]],
+[["有一次，一部戏演得最火的时候，他却决定[告别]舞台。","Có lần, khi một vở đang diễn ăn khách nhất, ông lại quyết định từ biệt sân khấu."],["很多人不理解：“观众这么喜欢，你为什么不再[争取]多演几场？”","Nhiều người không hiểu: “Khán giả thích như vậy, sao ông không cố diễn thêm vài suất?”"],["他说：“我{宁可#2}在最美好的时刻离开，也不愿意让观众慢慢失去兴趣。”","Ông nói: “Tôi thà rời đi vào lúc đẹp nhất, còn hơn để khán giả dần mất hứng thú.”"]],
+[["就像吃[蛋糕]，第一口最好吃，吃得太多就[等于]浪费了美好。","Giống như ăn bánh kem, miếng đầu ngon nhất, ăn nhiều quá chẳng khác gì phí đi điều tốt đẹp."],["{平常#1}生活中，“见好就收”的道理常常被人[忽视]。","Trong cuộc sống thường ngày, đạo lý “thấy tốt thì dừng” hay bị người ta xem nhẹ."],["他离开以后，人们对那部戏的[评价][依然]很高。","Sau khi ông rời đi, mọi người vẫn đánh giá vở kịch đó rất cao."],["这让我[深刻]地[体会]到：懂得离开，也是一种智慧。","Điều này khiến tôi thấm thía sâu sắc: biết rời đi cũng là một sự khôn ngoan."]]],
+
+[[["很多人[欣赏]不了[抽象]画，觉得它们{极其#0}[神秘]，甚至有点儿[丑]。","Nhiều người không thưởng thức được tranh trừu tượng, thấy chúng cực kỳ bí ẩn, thậm chí hơi xấu."],["和[古典]画不同，抽象画没有明显的[规则]，画家可以[自由]地表达。","Khác với tranh cổ điển, tranh trừu tượng không có quy tắc rõ ràng, họa sĩ được tự do biểu đạt."],["有人说：“这样的[作品]，小孩子[随手]画画也能画出来。”","Có người nói: “Tác phẩm kiểu này, trẻ con vẽ tiện tay cũng ra.”"]],
+[["为了[确认]这一点，研究人员做了一个实验。","Để kiểm chứng điều này, các nhà nghiên cứu làm một thí nghiệm."],["他们准备了几[组]画，每组两[幅]：一幅[出自]著名画家，另一幅是[婴儿]、[猩猩]或[业余]爱好者的[涂鸦]。","Họ chuẩn bị vài nhóm tranh, mỗi nhóm hai bức: một bức của họa sĩ nổi tiếng, bức kia là tranh vẽ nguệch ngoạc của em bé, tinh tinh hoặc người vẽ nghiệp dư."],["画上的签名都被去掉了，观众看不出作者的[身份]。","Chữ ký trên tranh đều bị xóa, người xem không biết thân phận tác giả."],["结果大多数人都能[分辨]出画家的作品，{其余#1}的人也说更喜欢画家的画。","Kết quả đa số đều phân biệt được tác phẩm của họa sĩ, những người còn lại cũng nói thích tranh của họa sĩ hơn."]],
+[["{可见#2}，抽象画的[布局]和[元素]都是经过画家用心[调整]的。","Có thể thấy, bố cục và các yếu tố của tranh trừu tượng đều được họa sĩ dụng tâm điều chỉnh."],["[事实]上，[目前]还没有[证据]说明人人都能画出好的抽象画。","Thực tế, hiện chưa có bằng chứng nào cho thấy ai cũng vẽ được tranh trừu tượng đẹp."],["抽象艺术美不美，仍然是一个很有意思的[话题]。","Nghệ thuật trừu tượng đẹp hay không vẫn là một chủ đề rất thú vị."]]]
+];
+
 </script>
 <script>
 {
@@ -1268,11 +1394,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(
 const spk=t=>`<button class="ico" data-say="${esc(t)}" aria-label="Nghe phát âm">${SPK}</button>`;
 
 // ---------- router ----------
-const VIEWS=["home","vocab","grammar","practice","exam","notebook"];
+const VIEWS=["home","vocab","grammar","reading","practice","exam","notebook"];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
- ({home:rHome,vocab:rVocab,grammar:rGram,practice:rPrac,exam:rExam,notebook:rNote})[v]();window.scrollTo(0,0)}
+ stopRead();hidePop();({home:rHome,vocab:rVocab,grammar:rGram,reading:rRead,practice:rPrac,exam:rExam,notebook:rNote})[v]();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 const go=v=>{if(location.hash==="#"+v)route();else location.hash=v};
 
@@ -1534,6 +1660,64 @@ $("#nBody").addEventListener("click",e=>{
  if(e.target.closest("[data-nstar]")){vSel="star";vMode="card";deck=[];go("vocab");return}
  const r=e.target.closest("[data-reset-all]");if(r){if(r.dataset.sure){S={cards:{},star:{},wrong:{},log:{},hist:[],goal:20,rate:0.9,auto:true,lastL:0};save();rNote()}else{r.dataset.sure=1;r.textContent="Bấm lần nữa để xác nhận"}}});
 
+// ---------- reading ----------
+let rSel=S.lastL,rPy=false,rTr=false,rOpen=new Set(),reading=null,PY=null;
+S.read=S.read||{};
+const segs=z=>{const out=[];const re=/\[([^\]]+)\]|\{([^}#]+)#(\d)\}/g;let last=0,m;while((m=re.exec(z))){if(m.index>last)out.push({t:z.slice(last,m.index)});if(m[1])out.push({t:m[1],k:"v"});else out.push({t:m[2],k:"g",gi:+m[3]});last=re.lastIndex}if(last<z.length)out.push({t:z.slice(last)});return out};
+const plain=z=>segs(z).map(x=>x.t).join("");
+const wInfo=(h,li)=>LESSONS[li].words.find(w=>w.h===h)||byH[h]||TOPICS.flatMap((_,i)=>tWords(i)).find(w=>w.h===h);
+function loadPY(){if(PY)return PY;PY=new Promise((ok,no)=>{if(window.pinyinPro)return ok();const sc=document.createElement("script");sc.src="pinyin-pro.js";sc.onload=()=>{try{pinyinPro.customPinyin({"射中":"shè zhòng","说不过":"shuō bu guò","一下子":"yí xià zi","萝卜":"luó bo","见好就收":"jiàn hǎo jiù shōu"})}catch(e){}ok()};sc.onerror=()=>{PY=null;no()};document.head.appendChild(sc)});return PY}
+function rubyOf(z,li){const sg=segs(z),txt=sg.map(x=>x.t).join("");let arr=[];try{arr=pinyinPro.pinyin(txt,{type:"array",toneType:"symbol",nonZh:"consecutive"})}catch(e){}
+ // gán pinyin theo từng ký tự; với từ mới dùng pinyin trong danh sách từ (chính xác hơn)
+ const chars=[...txt];let k=0;const py=[];chars.forEach(c=>{py.push(/[\u4e00-\u9fff]/.test(c)?(arr[k]||""):"");k++});
+ if(arr.length!==chars.length){const zh=chars.filter(c=>/[\u4e00-\u9fff]/.test(c));let j=0;chars.forEach((c,i)=>{if(/[\u4e00-\u9fff]/.test(c)){py[i]=(pinyinPro.pinyin(c,{toneType:"symbol"})||"");j++}})}
+ let pos=0;return sg.map(x=>{const cs=[...x.t];let syl=null;if(x.k==="v"){const w=wInfo(x.t,li);if(w){const s2=w.p.replace(/[-']/g," ").split(/\s+/).filter(Boolean);const nz=cs.filter(c=>/[\u4e00-\u9fff]/.test(c)).length;if(s2.length===nz)syl=s2;
+   else{const tl=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").normalize("NFC");const vt=w.p.normalize("NFC").replace(/[\s'-]/g,"");const lib=cs.map((c,i)=>py[pos+i]).filter(Boolean);
+    if(lib.length===nz&&tl(vt)===lib.map(tl).join("")){syl=[];let o2=0;lib.forEach(q=>{const L_=[...tl(q)].length;syl.push([...vt].slice(o2,o2+L_).join(""));o2+=L_})}}}}
+  let si=0;const h=cs.map((c,i)=>{const p=/[\u4e00-\u9fff]/.test(c)?(syl?syl[si++]:py[pos+i]):"";return p?`<ruby>${esc(c)}<rt>${esc(p)}</rt></ruby>`:esc(c)}).join("");pos+=cs.length;return {...x,h}})}
+function sentHTML(z,li,id,vi){const sg=rPy&&window.pinyinPro?rubyOf(z,li):segs(z).map(x=>({...x,h:esc(x.t)}));const hasG=sg.some(x=>x.k==="g"),hasV=sg.some(x=>x.k==="v");
+ const ws=sg.filter(x=>x.k==="v").map(x=>x.t).join("|"),gs=sg.filter(x=>x.k==="g").map(x=>x.gi).join("|");
+ return `<span class="sn${hasG?" sg":hasV?" sv":""}" data-s="${id}" data-ws="${esc(ws)}" data-gs="${gs}">${sg.map(x=>x.k==="v"?`<b class="kv" data-w="${esc(x.t)}">${x.h}</b>`:x.k==="g"?`<b class="kg" data-g="${x.gi}">${x.h}</b>`:x.h).join("")}</span>${rTr||rOpen.has(id)?`<span class="tr">${esc(vi)}</span>`:""}`}
+function rRead(){const i=rSel,l=LESSONS[i],R=READ[i];
+ $("#rChips").innerHTML=LESSONS.map((_,k)=>`<button class="chip${k===i?" on":""}" data-rc="${k}">${S.read[k]?"✓ ":""}Bài ${k+1}</button>`).join("");const on=$("#rChips .on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
+ const vocab=[],seenV=new Set(),gram=[],seenG=new Set();
+ R.forEach((p,pi)=>p.forEach(([z,vi],si)=>segs(z).forEach(x=>{if(x.k==="v"&&!seenV.has(x.t)){seenV.add(x.t);vocab.push(x.t)}if(x.k==="g"&&!seenG.has(x.gi)){seenG.add(x.gi);gram.push({gi:x.gi,t:x.t,z,vi})}})));
+ $("#rBody").innerHTML=`<div class="rhead"><div class="rtools"><button class="tg${rPy?" on":""}" data-rt="py">Pinyin</button><button class="tg${rTr?" on":""}" data-rt="tr">Hiện bản dịch</button><button class="btn" data-rt="play" id="rPlay">Nghe cả bài</button></div><button class="btn ${S.read[i]?"ghost":"pk"}" data-rt="done">${S.read[i]?"✓ Đã đọc":"Đánh dấu đã đọc"}</button></div>
+ <div class="paper"><h3 class="zh">${esc(l.t)}</h3><div class="src">Bài ${i+1} · ${esc(l.vi)} · bài đọc biên soạn lại theo chủ đề, không phải nguyên văn giáo trình</div>
+ ${R.map((p,pi)=>`<p class="rp zh${rPy?" py":""}">${p.map(([z,vi],si)=>sentHTML(z,i,pi+"-"+si,vi)).join("")}</p>`).join("")}
+ <div class="legend"><span><i style="background:linear-gradient(transparent 50%,light-dark(#ffd6e7,#5a3550) 50%);border-bottom:2px wavy var(--pkd)"></i>Câu có cấu trúc cần chú ý</span><span><i style="border-bottom:2px dotted var(--pr)"></i>Câu có từ mới</span><span><b class="kv">tím</b> từ mới</span><span><b class="kg">xanh</b> cấu trúc</span></div></div>
+ <div class="sec"><h3>Từ mới trong bài (${vocab.length})</h3><span class="muted" style="font-size:14px">Bấm để nghe và tìm câu chứa từ</span></div>
+ <div class="rvoc">${vocab.map(h=>{const w=wInfo(h,i)||{p:"",m:""};return `<button data-fw="${esc(h)}"><span class="zh">${esc(h)}</span><span class="p">${esc(w.p)}</span><span class="m">${esc(w.m)}</span></button>`}).join("")}</div>
+ <div class="sec"><h3>Cấu trúc câu cần chú ý (${gram.length})</h3><button class="btn ghost" data-rt="quiz">Luyện ngữ pháp bài này</button></div>
+ <div class="rgram">${gram.map(o=>{const g=l.g[o.gi];return `<div class="card" id="rg-${o.gi}"><h4><span class="zh">${esc(g.w)}</span><span class="tag">${esc(g.p)}</span></h4><p style="margin:8px 0">${esc(g.x)}</p><div class="st zh">${esc(g.s)}</div>
+  <div class="inb"><div class="muted" style="font-size:13px;font-weight:700">Trong bài đọc</div><div class="zh">${segs(o.z).map(x=>x.k==="g"&&x.gi===o.gi?`<b class="kg">${esc(x.t)}</b>`:esc(x.t)).join("")} ${spk(plain(o.z))}</div><div class="t">${esc(o.vi)}</div></div>
+  <div class="eg">${spk(g.e[0][0])}<div><div class="z zh">${esc(g.e[0][0])}</div><div class="t">Ví dụ khác: ${esc(g.e[0][1])}</div></div></div></div>`}).join("")}</div>`;}
+function hidePop(){const p=$("#pop");if(p)p.classList.remove("on")}
+function showPop(el,html){const p=$("#pop");p.innerHTML=html;p.classList.add("on");const r=el.getBoundingClientRect();const w=p.offsetWidth;let x=r.left+scrollX+r.width/2-w/2;x=Math.max(10,Math.min(x,document.documentElement.clientWidth-w-10));p.style.left=x+"px";p.style.top=(r.bottom+scrollY+8)+"px"}
+function stopRead(){if(reading){reading.stop=true;reading=null;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll(".sn.cur").forEach(x=>x.classList.remove("cur"));const b=$("#rPlay");if(b)b.textContent="Nghe cả bài"}}
+function playAll(){const list=[...document.querySelectorAll("#rBody .paper .sn")];if(!list.length)return;const st={stop:false};reading=st;$("#rPlay").textContent="Dừng nghe";let k=0;
+ const next=()=>{if(st.stop)return;document.querySelectorAll(".sn.cur").forEach(x=>x.classList.remove("cur"));if(k>=list.length){reading=null;const b=$("#rPlay");if(b)b.textContent="Nghe cả bài";return}
+  const el=list[k++];el.classList.add("cur");el.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});const [pi,si]=el.dataset.s.split("-").map(Number);const z=READ[rSel][pi][si][0];
+  try{const u=new SpeechSynthesisUtterance(plain(z));u.lang="zh-CN";if(voice)u.voice=voice;u.rate=+S.rate;let done=false;const go_=()=>{if(!done){done=true;setTimeout(next,350)}};u.onend=go_;u.onerror=go_;setTimeout(go_,Math.max(4000,plain(z).length*600/ +S.rate));speechSynthesis.speak(u)}catch(e){setTimeout(next,2500)}};
+ try{speechSynthesis.cancel()}catch(e){}next()}
+$("#rChips").addEventListener("click",e=>{const b=e.target.closest("[data-rc]");if(!b)return;stopRead();rSel=+b.dataset.rc;S.lastL=rSel;save();rOpen.clear();rRead();window.scrollTo(0,0)});
+$("#rBody").addEventListener("click",e=>{
+ const t=e.target.closest("[data-rt]");if(t){const k=t.dataset.rt;
+  if(k==="py"){rPy=!rPy;if(rPy&&!window.pinyinPro){t.textContent="Đang tải…";loadPY().then(rRead,()=>{rPy=false;rRead()})}else rRead()}
+  else if(k==="tr"){rTr=!rTr;rRead()}else if(k==="play"){if(reading)stopRead();else playAll()}
+  else if(k==="done"){if(S.read[rSel])delete S.read[rSel];else{S.read[rSel]=1;bump("q");confetti(40)}save();rRead()}
+  else if(k==="quiz"){go("practice");startQuiz("gram",[rSel])}return}
+ const fw=e.target.closest("[data-fw]");if(fw){const h=fw.dataset.fw;say(h);const ss=[...document.querySelectorAll("#rBody .sn")].filter(x=>x.dataset.ws.split("|").includes(h));ss.forEach(x=>{x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash")});if(ss[0])ss[0].scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});return}
+ const kv=e.target.closest(".paper .kv");if(kv){e.stopPropagation();const h=kv.dataset.w,w=wInfo(h,rSel)||{p:"",m:"",t:""};say(h);
+  showPop(kv,`<div style="display:flex;align-items:center;gap:10px"><span class="zh" style="font-size:32px">${esc(h)}</span><div><b style="color:var(--pr)">${esc(w.p)}</b> <span class="tag">${esc(w.t||"")}</span><div>${esc(w.m)}</div></div></div><div style="display:flex;gap:8px;margin-top:10px">${spk(h)}<button class="ico star${S.star[h]?" on":""}" data-pstar="${esc(h)}" aria-label="Gắn sao">${STAR}</button><button class="btn ghost" style="min-height:40px;padding:6px 12px;flex:1" data-pclose="1">Đóng</button></div>`);return}
+ const kg=e.target.closest(".paper .kg");if(kg){e.stopPropagation();const g=LESSONS[rSel].g[+kg.dataset.g];
+  showPop(kg,`<div class="zh" style="font-size:24px;font-weight:700;color:var(--mintd)">${esc(g.w)} <span class="tag">${esc(g.p)}</span></div><div class="st zh" style="margin:8px 0">${esc(g.s)}</div><div style="font-size:14.5px">${esc(g.x)}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="min-height:40px;padding:6px 12px;flex:1" data-pgo="${kg.dataset.g}">Xem giải thích bên dưới</button><button class="btn ghost" style="min-height:40px;padding:6px 12px" data-pclose="1">Đóng</button></div>`);return}
+ const sn=e.target.closest(".paper .sn");if(sn){const id=sn.dataset.s;const [pi,si]=id.split("-").map(Number);say(plain(READ[rSel][pi][si][0]));if(!rTr){if(rOpen.has(id))rOpen.delete(id);else rOpen.add(id);
+   const p=sn.parentNode;const [z,vi]=READ[rSel][pi][si];const tmp=document.createElement("span");tmp.innerHTML=sentHTML(z,rSel,id,vi);const nx=sn.nextElementSibling;if(nx&&nx.classList.contains("tr"))nx.remove();sn.replaceWith(...tmp.childNodes)}}});
+$("#pop").addEventListener("click",e=>{const s=e.target.closest("[data-pstar]");if(s){const h=s.dataset.pstar;if(S.star[h])delete S.star[h];else S.star[h]=1;save();s.classList.toggle("on");return}
+ if(e.target.closest("[data-pclose]"))hidePop();const g=e.target.closest("[data-pgo]");if(g){hidePop();const c=$("#rg-"+g.dataset.pgo);if(c){c.scrollIntoView({block:"start",behavior:RM?"auto":"smooth"});c.classList.add("flash")}}});
+document.addEventListener("click",e=>{if(!e.target.closest("#pop")&&!e.target.closest(".kv,.kg"))hidePop()});
+
 // ---------- reminders ----------
 S.rem=Object.assign({on:false,times:["08:00","10:30","13:30","16:30","20:30"],fired:{}},S.rem||{});
 function recentWords(){const ds=[0,1,2].map(k=>{const d=new Date();d.setDate(d.getDate()-k);return dkey(d)});const set=new Set(REC.map(w=>w.h));const a=REC.slice();
@@ -1546,17 +1730,22 @@ const canN=()=>"Notification" in window;
 function fireRem(label){const ws=remWords();REC=ws;
  if(canN()&&Notification.permission==="granted"){try{const n=new Notification("Bánh Bao nhắc: ôn từ mới HSK5 ("+label+")",{body:ws.map(w=>`${w.h}  ${w.p} – ${w.m}`).join("\n")+"\nBấm để ôn ngay.",tag:"hsk5-rem",renotify:true});n.onclick=()=>{try{window.focus()}catch(e){}openRecent();n.close()}}catch(e){}}
  toast(ws,label);try{const ac=new (window.AudioContext||window.webkitAudioContext)();[660,880,990].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.0001,ac.currentTime+i*.14);g.gain.exponentialRampToValueAtTime(.12,ac.currentTime+i*.14+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+i*.14+.3);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.14);o.stop(ac.currentTime+i*.14+.32)})}catch(e){}}
-function toast(ws,label){const box=$("#toastBox");box.innerHTML="";const t=document.createElement("div");t.className="toast";
- t.innerHTML=`<div class="th"><div class="m">${mascot("wow")}</div><div><b style="font-size:18px">Đến giờ ôn từ rồi!</b><div class="muted" style="font-size:13.5px">Lời nhắc ${esc(label)} · đọc to 3 từ này nhé</div></div></div><div class="tw2">${ws.map(w=>`<div><span class="zh">${esc(w.h)}</span><span><b style="color:var(--pr)">${esc(w.p)}</b><br><span style="font-size:14px">${esc(w.m)}</span></span>${spk(w.h)}</div>`).join("")}</div><div style="display:flex;gap:8px"><button class="btn" data-tgo="1" style="flex:1">Ôn ngay</button><button class="btn ghost" data-tx="1">Để sau</button></div>`;
+function toast(ws,label,title,sub){const box=$("#toastBox");box.innerHTML="";const t=document.createElement("div");t.className="toast";
+ t.innerHTML=`<div class="th"><div class="m">${mascot("wow")}</div><div><b style="font-size:18px">${esc(title||"Đến giờ ôn từ rồi!")}</b><div class="muted" style="font-size:13.5px">${esc(sub||("Lời nhắc "+label+" · đọc to 3 từ này nhé"))}</div></div></div><div class="tw2">${ws.map(w=>`<div><span class="zh">${esc(w.h)}</span><span><b style="color:var(--pr)">${esc(w.p)}</b><br><span style="font-size:14px">${esc(w.m)}</span></span>${spk(w.h)}</div>`).join("")}</div><div style="display:flex;gap:8px"><button class="btn" data-tgo="1" style="flex:1">Ôn ngay</button><button class="btn ghost" data-tx="1">Để sau</button></div>`;
  box.appendChild(t)}
 $("#toastBox").addEventListener("click",e=>{if(e.target.closest("[data-tgo]")){$("#toastBox").innerHTML="";openRecent()}else if(e.target.closest("[data-tx]"))$("#toastBox").innerHTML=""});
 function openRecent(){vSel="recent";vMode="card";deck=[];go("vocab")}
-function checkRem(){if(!S.rem.on)return;const now=new Date(),t=dkey();let ch=false;
+function checkRem(){fabUp();if(!S.rem.on)return;const now=new Date(),t=dkey();let ch=false,miss=null;
  for(const k in S.rem.fired)if(!k.startsWith(t)){delete S.rem.fired[k];ch=true}
  S.rem.times.forEach(s=>{if(!/^\d\d:\d\d$/.test(s))return;const [h,m]=s.split(":").map(Number);const at=new Date(now);at.setHours(h,m,0,0);const k=t+" "+s;
-  if(!S.rem.fired[k]&&now>=at){S.rem.fired[k]=1;ch=true;if(now-at<90*60e3)fireRem(s)}});
+  if(!S.rem.fired[k]&&now>=at){S.rem.fired[k]=1;ch=true;miss=s}});
+ if(miss)fireRem(miss);fabUp();
  if(ch){save();if($("#v-home").classList.contains("on"))rRem()}}
 setInterval(checkRem,20000);document.addEventListener("visibilitychange",checkRem);
+function nextRem(){const t=dkey();return S.rem.times.filter(s=>!S.rem.fired[t+" "+s]).sort()[0]||null}
+function fabUp(){const f=$("#fab");if(!f)return;const nx=S.rem.on?nextRem():null;f.querySelector("small").textContent=S.rem.on?(nx?"Nhắc lúc "+nx:"Xong 5 lần nhắc"):"Ôn nhanh";f.title="Mở khung ôn nhanh 3 từ"}
+document.body.insertAdjacentHTML("beforeend",`<button id="fab" aria-label="Mở khung ôn nhanh 3 từ"><span class="fm">${mascot("happy")}</span><span class="ft"><b>Ôn 3 từ</b><small>Ôn nhanh</small></span></button>`);
+$("#fab").onclick=()=>{const ws=remWords();REC=ws;toast(ws,"","Ôn nhanh 3 từ nè!","Đọc to, bấm loa để nghe, rồi bấm Ôn ngay")};
 function rRem(){$("#remMas").innerHTML=mascot(S.rem.on?"happy":"sleep");$("#remOn").checked=S.rem.on;$("#remOnTxt").textContent=S.rem.on?"Đang bật":"Đang tắt";
  const t=dkey();$("#remTimes").innerHTML=S.rem.times.map((s,i)=>`<label>Lần ${i+1}${S.rem.fired[t+" "+s]?' <span class="done">· đã nhắc</span>':""}<input type="time" value="${esc(s)}" data-rt="${i}"></label>`).join("");
  let st;if(!canN())st="Trình duyệt này không hỗ trợ thông báo hệ thống — lời nhắc sẽ hiện ngay trong trang.";
@@ -1566,7 +1755,7 @@ function rRem(){$("#remMas").innerHTML=mascot(S.rem.on?"happy":"sleep");$("#remO
  const nx=S.rem.times.filter(s=>!S.rem.fired[t+" "+s]).sort()[0];
  $("#remStat").textContent=(S.rem.on?(nx?`Lần nhắc tiếp theo: ${nx}. `:"Đã nhắc đủ 5 lần hôm nay. "):"Bật công tắc để bắt đầu nhắc. ")+st;
  $("#remPerm").style.display=canN()&&Notification.permission==="default"?"":"none"}
-$("#remOn").onchange=e=>{S.rem.on=e.target.checked;if(S.rem.on){const now=new Date(),t=dkey();S.rem.times.forEach(s=>{const [h,m]=s.split(":").map(Number);const at=new Date(now);at.setHours(h,m,0,0);if(now>=at)S.rem.fired[t+" "+s]=1});if(canN()&&Notification.permission==="default")askPerm()}save();rRem()};
+$("#remOn").onchange=e=>{S.rem.on=e.target.checked;if(S.rem.on){const now=new Date(),t=dkey();S.rem.times.forEach(s=>{const [h,m]=s.split(":").map(Number);const at=new Date(now);at.setHours(h,m,0,0);if(now>=at)S.rem.fired[t+" "+s]=1});if(canN()&&Notification.permission==="default")askPerm();const ws=remWords();REC=ws;const nx=nextRem();toast(ws,"","Đã bật nhắc ôn từ!",nx?`Lần nhắc tiếp theo lúc ${nx}. Ôn thử 3 từ này trước nhé`:"Hôm nay đã qua 5 mốc, mai Bánh Bao nhắc tiếp nhé")}save();rRem();fabUp()};
 $("#remTimes").addEventListener("change",e=>{const i=e.target.dataset.rt;if(i==null||!e.target.value)return;S.rem.times[+i]=e.target.value;save();rRem()});
 function askPerm(){try{const p=Notification.requestPermission(r=>rRem());if(p&&p.then)p.then(()=>rRem(),()=>rRem())}catch(e){rRem()}}
 $("#remPerm").onclick=askPerm;
@@ -1584,6 +1773,7 @@ function petals(){const box=document.getElementById("petals");if(S.petal===false
  box.innerHTML=h}
 petals();$("#petalOn").checked=S.petal!==false;$("#petalOn").onchange=e=>{S.petal=e.target.checked;save();petals()};
 
+try{$("#logoMas").innerHTML=mascot("happy")}catch(e){}
 route();
 }
 
